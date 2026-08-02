@@ -150,7 +150,14 @@ export default function Hero() {
             justifyContent: 'center', marginBottom: '3rem',
           }}
         >
-          <a href={config.resumeUrl} download className="btn-primary" id="hero-resume-btn">
+          <a
+            href="/resume.pdf"
+            download="resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+            id="hero-resume-btn"
+          >
             <FiDownload /> Download Resume
           </a>
           <Link to="projects" smooth duration={600} offset={-70}>

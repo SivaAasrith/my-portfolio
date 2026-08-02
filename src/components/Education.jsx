@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { HiAcademicCap } from 'react-icons/hi';
 import { FiCalendar, FiMapPin } from 'react-icons/fi';
 import config from '../config';
 
@@ -18,6 +17,7 @@ const timelineItems = [
     location: config.university_location,
     major: config.major,
     specialization: config.specialization2,
+    board: null,
     details: [
       'Specialization in Cloud Infrastructure & Engineering',
       'Relevant coursework: Data Structures, DBMS, Cloud Computing, OOP, OS',
@@ -29,19 +29,37 @@ const timelineItems = [
     color: '#3B82F6',
   },
   {
-    period: '2020 – 2023',
-    title: 'Intermediate (10+2)',
-    institution: 'Sri Chaitanya Junior College',
+    period: '2021 – 2023',
+    title: 'Intermediate (11th & 12th)',
+    institution: 'Narayana Junior College',
     location: 'Andhra Pradesh, India',
-    major: 'Mathematics, Physics & Chemistry (MPC)',
+    major: 'MPC — Mathematics, Physics & Chemistry',
     specialization: null,
+    board: 'AP State Board (BIEAP)',
     details: [
       'Completed MPC stream with strong academic performance',
-      'Built foundational problem-solving and analytical skills',
+      'Built strong foundation in Mathematics and Sciences',
+      'Developed analytical and problem-solving skills',
     ],
     status: 'Completed',
-    icon: '📚',
+    icon: '📗',
     color: '#06B6D4',
+  },
+  {
+    period: 'Passed 2021',
+    title: 'SSC (10th Grade)',
+    institution: 'Sri Chaitanya EM High School',
+    location: 'Atmakur, Nellore, Andhra Pradesh',
+    major: 'General Studies',
+    specialization: null,
+    board: 'AP State Board (BSEAP)',
+    details: [
+      'Completed schooling with distinction',
+      'Strong academic record in core subjects',
+    ],
+    status: 'Completed',
+    icon: '🏫',
+    color: '#38BDF8',
   },
 ];
 
@@ -111,15 +129,14 @@ export default function Education() {
                     </span>
                   </div>
 
-                  {/* Major & Specialization */}
-                  <div style={{ marginBottom: '1rem' }}>
+                  {/* Major, Specialization & Board */}
+                  <div style={{ marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <span style={{
                       padding: '0.25rem 0.8rem',
                       background: `${item.color}15`,
                       border: `1px solid ${item.color}30`,
                       borderRadius: '6px',
                       fontSize: '0.8rem', fontWeight: 500, color: item.color,
-                      marginRight: '0.5rem',
                     }}>
                       {item.major}
                     </span>
@@ -132,6 +149,17 @@ export default function Education() {
                         fontSize: '0.8rem', fontWeight: 500, color: '#38BDF8',
                       }}>
                         {item.specialization}
+                      </span>
+                    )}
+                    {item.board && (
+                      <span style={{
+                        padding: '0.25rem 0.8rem',
+                        background: 'rgba(168,85,247,0.08)',
+                        border: '1px solid rgba(168,85,247,0.2)',
+                        borderRadius: '6px',
+                        fontSize: '0.8rem', fontWeight: 500, color: '#A855F7',
+                      }}>
+                        🏛 {item.board}
                       </span>
                     )}
                   </div>

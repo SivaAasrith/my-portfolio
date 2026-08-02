@@ -19,7 +19,7 @@ const config = {
   major: 'Computer Science Engineering',
   specialization2: 'Cloud Infrastructure & Engineering',
   graduationYear: '2027',
-  resumeUrl: '/resume.pdf', // Replace with actual resume URL
+  resumeUrl: '/resume.pdf',
 };
 
 export default config;
